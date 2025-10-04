@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+################################################################################
+# AUTOR: Victor Dias Marques                                                   #
+# CONTATO: victordmarx@pm.me                                                   #
+# DATA: 28/09/2025                                                             #
+# DESCRIÇÃO: calcula a data estelar com cálculo simplificado                   #
+################################################################################
+# VERSÃO: v1.0.0                                                               #
+# HISTÓRICO:                                                                   #
+#   1.0.0 - 28/09/2025 - Versão inicial                                        #
+################################################################################
+
+if [[ $(date '+%m') == '01' ]]; then
+    month=13
+    year=$(( $(date '+%Y')-1))
+elif [[ $(date '+%m') == '02' ]]; then
+    month=14
+    year=$(( $(date '+%Y')-1))
+else
+    month=$(date '+%m')
+    year=$(date '+%Y')
+fi
+
+a=$(echo "$year/100" | bc -l | awk '{printf "%.0f", $0}')
+#echo $a
+b=$(echo "$a/4" | bc -l | awk '{printf "%.0f", $0}')
+#echo $b
+c=$((2-$a+$b))
+#echo $c
+d=$(echo "365.25 * ($year+4716)" | bc -l | awk '{printf "%.0f", $0}')
+#echo $d
+e=$(echo "30.6001 * ($month+1)" | bc -l | awk '{printf "%.0f", $0}')
+#echo $e
+
+stardate=$(echo $d+$e+$(date '+%d')+$c-1524.5 | bc -l)
+echo $stardate
+
